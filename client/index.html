@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyperledger Fabric Supply Chain</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Hyperledger Fabric Supply Chain</p>
+      <h1>Track product movement with a real Fabric ledger.</h1>
+      <p class="lead">Create assets, transfer ownership, and query history through a Fabric gateway API.</p>
+    </section>
+
+    <section class="grid">
+      <form id="createForm" class="card">
+        <h2>Create Asset</h2>
+        <label>Asset ID <input name="assetId" required></label>
+        <label>Product Name <input name="productName" required></label>
+        <label>Owner <input name="owner" value="Manufacturer" required></label>
+        <label>Location <input name="location" value="Factory" required></label>
+        <label>Status <input name="status" value="Created" required></label>
+        <button type="submit">Create on Fabric</button>
+      </form>
+
+      <form id="transferForm" class="card">
+        <h2>Transfer Asset</h2>
+        <label>Asset ID <input name="assetId" required></label>
+        <label>New Owner <input name="newOwner" value="Distributor" required></label>
+        <label>New Location <input name="newLocation" value="Warehouse" required></label>
+        <label>Status <input name="status" value="Transferred" required></label>
+        <button type="submit">Transfer on Fabric</button>
+      </form>
+
+      <form id="readForm" class="card">
+        <h2>Read Asset</h2>
+        <label>Asset ID <input name="assetId" required></label>
+        <button type="submit">Get Asset</button>
+      </form>
+
+      <form id="historyForm" class="card">
+        <h2>Asset History</h2>
+        <label>Asset ID <input name="assetId" required></label>
+        <button type="submit">Get History</button>
+      </form>
+    </section>
+
+    <section class="card output">
+      <h2>Response</h2>
+      <pre id="output">Waiting for a Fabric response...</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
